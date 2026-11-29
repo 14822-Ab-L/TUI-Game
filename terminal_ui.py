@@ -285,8 +285,17 @@ def run_dashboard(window, market, logic):
             if selected_stock == end_day_index:
 
                 if timeline.advance_day(logic.player):
+
+                    # Generate random market movements
+                    changes = logic.random_market_changes()
+
+                    # Apply changes to stock prices
+                    logic.update_Stock(changes)
+
+                    # Recalculate player net worth
                     logic.net_worth()
 
+                    # Select new news
                     news_banner.pick_random_story()
 
                     if logic.player.turns == 0:

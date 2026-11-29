@@ -118,7 +118,7 @@ class StockLogic:
 
         return False, "Invalid action. Use 'buy' or 'sell'."
 
-    def updateStock(self, changes=None):
+    def update_Stock(self, changes=None):
         """Apply percentage changes to stock prices.
 
         Example:
@@ -140,13 +140,13 @@ class StockLogic:
             stock.current_price = max(0.01, new_price)
 
             # Calculate the actual percentage change.
-            stock.rate_change = self.calcStock(
+            stock.rate_change = self.calc_Stock(
                 old_price,
                 stock.current_price
             )
 
     @staticmethod
-    def calcStock(old_price, new_price):
+    def calc_Stock(old_price, new_price):
         """Calculate percentage change between two prices."""
 
         if old_price <= 0:
@@ -167,3 +167,13 @@ class StockLogic:
         self.player.networth = (self.player.balance + holdings_value - self.player.debt)
 
         return self.player.networth
+
+    def random_market_changes(self):
+        """Generate random percentage changes for all stocks."""
+
+        changes = {}
+
+        for stock_name in self.market.stock_list:
+            changes[stock_name] = random.randint(-10, 10)
+
+        return changes
