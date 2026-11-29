@@ -21,6 +21,14 @@ def main(window: curses.window):
 
     market = Market()
 
+    player = Player(
+    "Player 1",
+    "Day 1",
+    1000.0,
+    1000.0,
+    0.0,
+    10
+    )
 
     logic = StockLogic(market, player)
 
