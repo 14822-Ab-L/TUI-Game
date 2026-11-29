@@ -1,6 +1,5 @@
 import curses
 from news import NewsBanner
-
 from timeline import Timeline
 
 
@@ -26,6 +25,10 @@ stories = [
     "Bombs R Us announces a surprise product launch",
     "Local cat rescued from tree; shares remain unchanged",
     "Analysts recommend watching the medical sector",
+    "Fast cars too fast for brakes",
+    "Aliens invade! They want all the bitcoin?",
+    "New freak viral outbreak... infected breaking into chemists around the world and harrassing staff for a cure",
+    "New self driving AI car seen doing donuts in the maccas car park"
 ]
 
 news_banner = NewsBanner(stories, row=13, left=2, right=2)
