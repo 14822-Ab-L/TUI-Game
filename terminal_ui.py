@@ -1,4 +1,6 @@
 import curses
+import dayscreens
+import heads_tails
 from news import NewsBanner
 
 from timeline import Timeline
@@ -294,6 +296,16 @@ def run_dashboard(window, market, logic):
 
                     # Recalculate player net worth
                     logic.net_worth()
+                    if logic.player.turns > 0:
+                        won = heads_tails.headsntails(window)
+                        reward = 2000 if won else 1000
+                        logic.player.balance += reward
+                        logic.net_worth()
+                        dayscreens.day_screen(
+                            window,
+                            timeline.current_turn + 1,
+                            "The Market Continues"
+                        )
 
                     # Select new news
                     news_banner.pick_random_story()
