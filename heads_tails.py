@@ -30,6 +30,9 @@ def headsntails(window):
     window.addstr(4, 10, "[H] Heads    [T] Tails")
     window.refresh()
 
+    # Added Wait for a valid choice before starting the flip.
+    window.timeout(-1)
+
     # Wait for a valid choice before starting the flip.
     while True:
         key = window.getch()
@@ -65,5 +68,6 @@ def headsntails(window):
     window.refresh()
     curses.flushinp()  # Discard keys pressed during the animation.
     window.getch()
+    window.timeout(100)  # Restore dashboard timeout
 
     return won

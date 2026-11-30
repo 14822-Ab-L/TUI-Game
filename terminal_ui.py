@@ -307,6 +307,9 @@ def run_dashboard(window, market, logic):
                             "The Market Continues"
                         )
 
+                        # Restore dashboard input behaviour
+                        window.timeout(100)
+
                     # Select new news
                     news_banner.pick_random_story()
 
