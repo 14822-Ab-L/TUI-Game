@@ -145,15 +145,7 @@ def draw_dashboard(
 
     stock_list = list(market.stock_list.values())
 
-    current_stats = [
-        f"Name: {logic.player.name}",
-        f"Current balance: ${logic.player.balance:,.2f}",
-        f"Net Worth: ${logic.net_worth():,.2f}",
-        f"Debt: ${logic.player.debt:,.2f}",
-        f"Turns left: {logic.player.turns}"
-    ]
-
-    stats(current_stats, window, start_row=1, start_col=1)
+    logic.player.display_stats(window)
 
     stocknames(stock_list, window, start_row=5, start_col=2)
     stockbuy(stock_buy, window, start_row=5, start_col=20)

@@ -4,7 +4,6 @@ import titlescreen
 import playerstats
 import dayscreens
 from stocks import Market, StockLogic
-from playerstats import Player
 
 def main(window: curses.window):
     """Run the TamaTUI application."""
@@ -16,19 +15,10 @@ def main(window: curses.window):
 
     name = titlescreen.title_screen(window) #name catches the input given in the title screen
     window.clear() #You need clear after a window is finshed, not after player. lost 1 hour learning this the hard way.
-    player = playerstats.Player(name, "1/10/2026", 1000,-10000,10000,9) # starting starts after retrieving name input.
+    player = playerstats.Player(name, "Day 1", 1000, 1000, 0, 10) # starting starts after retrieving name input.
     #(name, date, balance, net_worth, debt, turns)
 
     market = Market()
-
-    player = Player(
-    "Player 1",
-    "Day 1",
-    1000.0,
-    1000.0,
-    0.0,
-    10
-    )
 
     logic = StockLogic(market, player)
     dayscreens.day_screen(window, 1, "The Beginning")
