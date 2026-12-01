@@ -40,7 +40,7 @@ stories = [
 
 ]
 
-news_banner = NewsBanner(stories, row=13, left=2, right=2)
+news_banner = NewsBanner(stories, row=13, left=2, right=2, scroll_speed=-1)
 
 settings_list = [
     "Settings",
