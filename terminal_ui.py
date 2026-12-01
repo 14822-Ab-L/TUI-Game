@@ -21,14 +21,23 @@ stock_buy = [
 ]
 
 stories = [
-    "Market opens cautiously after overnight trading",
+    "Market opens cautiously after Crypto pump and dump gone wrong!",
     "Bombs R Us announces a surprise product launch",
     "Local cat rescued from tree; shares remain unchanged",
     "Analysts recommend watching the medical sector",
     "Fast cars too fast for brakes",
     "Aliens invade! They want all the bitcoin?",
     "New freak viral outbreak... infected breaking into chemists around the world and harrassing staff for a cure",
-    "New self driving AI car seen doing donuts in the maccas car park"
+    "New self driving AI car seen doing donuts in the maccas car park",
+    "Moses parts the Suez Canal. World trades on hold",
+    "Goblins emerge from deep underground! What do they want?",
+    "It's holiday season and every kid is hoping for the hot new toy from Bombs R Us!",
+    "President of America is first person to eat a bitcoin, states ~its just chocolate?~",
+    "Misshap at the Bombs R Us factory... The factory is now just a crater",
+    "All pigeons replaced with cyborg AI surveilance pigeons",
+    "Revolutionary new medicine cures how ugly you are!",
+    "Dolphins learn to live on land and immediately begin stealing sports cars!",
+
 ]
 
 news_banner = NewsBanner(stories, row=13, left=2, right=2)
