@@ -208,6 +208,8 @@ def draw_dashboard(
                 window.addstr(row, column, label, curses.A_REVERSE)
             except curses.error:
                 pass
+
+    # Highlight the End Day button when selected.
     else:
         row = 22
         column = 25

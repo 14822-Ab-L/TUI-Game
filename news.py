@@ -125,4 +125,3 @@ def newsstories(stories, window, start_row, start_col):
             window, start_row + index, start_col, story,
             window.getmaxyx()[1] - start_col - 1
         )
-
