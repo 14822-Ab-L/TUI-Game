@@ -37,6 +37,7 @@ stories = [
     "All pigeons replaced with cyborg AI surveilance pigeons",
     "Revolutionary new medicine cures how ugly you are!",
     "Dolphins learn to live on land and immediately begin stealing sports cars and mining DolphinCoin!",
+    "Santa ditches stinky old sleigh for a new Lamborghini!",
 
 ]
 
@@ -59,7 +60,7 @@ meme_logo_list = [
 
 
 def draw_text(window, row, column, text):
-    """Safely draw text within the terminal window."""
+    """Safely draw text within the terminal window"""
     height, width = window.getmaxyx()
 
     if 0 <= row < height and 0 <= column < width - 1:
@@ -74,68 +75,68 @@ def draw_text(window, row, column, text):
 
 
 def stocks(stock_list, window, start_row, start_col):
-    """Display a list of strings in the window."""
+    """Display a list of strings in the window"""
     for index, string in enumerate(stock_list):
         draw_text(window, start_row + index, start_col, string)
 
 
 def stats(stats_list, window, start_row, start_col):
-    """Display the player statistics."""
+    """Display the player statistics"""
     stats_line = " | ".join(stats_list)
 
     draw_text(window, start_row, start_col, stats_line)
 
 
 def draw_headings(headings, window, row):
-    """Display the column headings."""
+    """Display the column headings"""
     for label, column in headings:
         draw_text(window, row, column, label)
 
 
 def stockbuy(stock_buy, window, start_row, start_col):
-    """Display the buy and sell placeholders."""
+    """Display the buy and sell placeholders"""
     for index, string in enumerate(stock_buy):
         draw_text(window, start_row + index, start_col, string)
 
 
 def stocknames(stock_list, window, start_row, start_col):
-    """Display stock names from Stock objects."""
+    """Display stock names from Stock objects"""
     for index, stock in enumerate(stock_list):
         draw_text(window, start_row + index, start_col, stock.stock_name)
 
 
 def stockown(stock_list, window, start_row, start_col):
-    """Display the number of shares owned."""
+    """Display the number of shares owned"""
     for index, stock in enumerate(stock_list):
         draw_text(window, start_row + index, start_col, f": {stock.stock_owned}")
 
 
 def stockavg(stock_list, window, start_row, start_col):
-    """Display the average purchase price."""
+    """Display the average purchase price"""
     for index, stock in enumerate(stock_list):
         draw_text(window, start_row + index, start_col, f": ${stock.avg_stock_price:.2f}")
 
 
 def stockcurrent(stock_list, window, start_row, start_col):
-    """Display the current stock price."""
+    """Display the current stock price"""
     for index, stock in enumerate(stock_list):
         draw_text(window, start_row + index, start_col, f": ${stock.current_price:.2f}")
 
 
 def stocklast(stock_list, window, start_row, start_col):
-    """Display the price change from the previous turn."""
+    """Display the price change from the previous turn"""
     for index, stock in enumerate(stock_list):
         draw_text(window, start_row + index, start_col, f": {stock.rate_change:+.2f}%")
 
 
 def settings(settings_list, window, start_row, start_col):
-    """Display the settings menu."""
+    """Display the settings menu"""
     for index, string in enumerate(settings_list):
         draw_text(window, start_row + index, start_col, string)
 
 
 def endgamebutton(end_game_button, window, start_row, start_col):
-    """Display the end-day button placeholder."""
+    """Display the end-day button placeholder"""
     for index, string in enumerate(end_game_button):
         draw_text(window, start_row + index, start_col, string)
 
@@ -148,7 +149,7 @@ def draw_dashboard(
     selected_action="buy",
     trade_indicators=None
 ):
-    """Draw the dashboard and highlight the selected control."""
+    """Draw the dashboard and highlight the selected control"""
 
     window.erase()
     window.box()
@@ -233,7 +234,7 @@ def draw_dashboard(
 
 
 def run_dashboard(window, market, logic):
-    """Handle keyboard input and run the trading dashboard."""
+    """Handle keyboard input and run the trading dashboard"""
 
     selected_stock = 0
     selected_action = "buy"

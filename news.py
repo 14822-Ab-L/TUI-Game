@@ -4,12 +4,12 @@ import random
 
 DEFAULT_NOTICES = [
     "No news today oopsy",
-    "How is there no news??",
+
 ]
 
 
 class NewsBanner:
-    """Display one randomly selected story as a scrolling ticker."""
+    """Display one randomly selected story as a scrolling ticker"""
 
     def __init__(self, notices=None, row=13, left=1, right=1,
                  title="TODAY'S NEWS", live=True, scroll_speed=1):
@@ -25,17 +25,17 @@ class NewsBanner:
         self.current_story = random.choice(self.notices) if self.notices else ""
 
     def set_notices(self, notices):
-        """Replace the available stories and choose a new story."""
+        """Replace the available stories and choose a new story"""
         self.notices = list(notices)
         self.pick_random_story()
 
     def add_notice(self, notice):
-        """Add a story and choose a new story."""
+        """Add a story and choose a new story"""
         self.notices.append(str(notice))
         self.pick_random_story()
 
     def pick_random_story(self):
-        """Choose one notice at random, avoiding an immediate repeat."""
+        """Choose one notice at random, avoiding an immediate repeat"""
         if not self.notices:
             self.current_story = ""
             return
@@ -47,26 +47,26 @@ class NewsBanner:
         self.current_pos = 0
 
     def ticker_text(self):
-        """Return the selected story with spacing for continuous scrolling."""
+        """Return the selected story with spacing for continuous scrolling"""
         if not self.current_story:
             return ""
         return f"{self.current_story}   ***   "
 
     @staticmethod
     def ticker_loop_text(notices):
-        """Return text with a separator for seamless looping."""
+        """Return text with a separator for seamless looping"""
         result = "  ||  ".join(f"{index + 1}. {notice}" for index, notice in enumerate(notices))
         return result + "   ***   "
 
     def update(self):
-        """Advance the scroll position with seamless wrapping."""
+        """Advance the scroll position with seamless wrapping"""
         full_text = self.ticker_text()
         if full_text:
             self.current_pos = (self.current_pos + self.scroll_speed) % len(full_text)
 
     @staticmethod
     def _safe_addnstr(window, row, column, text, width, attributes=0):
-        """Write text without allowing curses to draw outside the window."""
+        """Write text without allowing curses to draw outside the window"""
         height, window_width = window.getmaxyx()
         if row < 0 or row >= height or column < 0 or column >= window_width - 1:
             return
@@ -79,7 +79,7 @@ class NewsBanner:
                 pass
 
     def draw(self, window):
-        """Draw the title, separator, and ticker line."""
+        """Draw the title, separator, and ticker line"""
         height, width = window.getmaxyx()
         content_width = width - self.left - self.right - 1
         if content_width < 8 or self.row < 0 or self.row + 2 >= height:
@@ -119,7 +119,7 @@ class NewsBanner:
 
 
 def newsstories(stories, window, start_row, start_col):
-    """Backward-compatible helper for drawing individual news lines."""
+    """Backward-compatible helper for drawing individual news lines"""
     for index, story in enumerate(stories):
         NewsBanner._safe_addnstr(
             window, start_row + index, start_col, story,
