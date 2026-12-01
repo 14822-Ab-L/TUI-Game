@@ -36,7 +36,7 @@ stories = [
     "Misshap at the Bombs R Us factory... The factory is now just a crater",
     "All pigeons replaced with cyborg AI surveilance pigeons",
     "Revolutionary new medicine cures how ugly you are!",
-    "Dolphins learn to live on land and immediately begin stealing sports cars!",
+    "Dolphins learn to live on land and immediately begin stealing sports cars and mining DolphinCoin!",
 
 ]
 
