@@ -32,23 +32,22 @@ stories = [
 
 news_banner = NewsBanner(stories, row=13, left=2, right=2)
 
-settings_list = [
-    "Settings",
-    "Save Game",
-    "Load Game",
-    "Exit Game"
-]
+
 
 end_game_button = [
-    "END DAY HERE BUTTON"
+    "END DAY"
 ]
 
-meme_logo_list = [
-    "ASCII LOGO HERE"
-]
+LOGO_ART = r'''
+   _______________  _   ____ __    __  ______    ____  __ __ ____________
+  / ___/_  __/ __ \/ | / / //_/   /  |/  /   |  / __ \/ //_// ____/_  __/
+  \__ \ / / / / / /  |/ / ,<     / /|_/ / /| | / /_/ / ,<  / __/   / /
+ ___/ // / / /_/ / /|  / /| |   / /  / / ___ |/ _, _/ /| |/ /___  / /
+/____//_/  \____/_/ |_/_/ |_|  /_/  /_/_/  |_/_/ |_/_/ |_/_____/ /_/
+'''.strip('\n')
 
 
-def draw_text(window, row, column, text):
+def draw_text(window, row, column, text, attributes=0):
     """Safely draw text within the terminal window."""
     height, width = window.getmaxyx()
 
@@ -59,8 +58,16 @@ def draw_text(window, row, column, text):
             row,
             column,
             str(text),
-            available_width
+            available_width,
+            attributes
         )
+
+
+
+def draw_logo(window, row, column):
+    """Draw the original logo, including its built-in outline and depth."""
+    for offset, line in enumerate(LOGO_ART.splitlines()):
+        draw_text(window, row + offset, column, line)
 
 
 def stocks(stock_list, window, start_row, start_col):
@@ -118,16 +125,25 @@ def stocklast(stock_list, window, start_row, start_col):
         draw_text(window, start_row + index, start_col, f": {stock.rate_change:+.2f}%")
 
 
-def settings(settings_list, window, start_row, start_col):
-    """Display the settings menu."""
-    for index, string in enumerate(settings_list):
-        draw_text(window, start_row + index, start_col, string)
 
 
-def endgamebutton(end_game_button, window, start_row, start_col):
-    """Display the end-day button placeholder."""
-    for index, string in enumerate(end_game_button):
-        draw_text(window, start_row + index, start_col, string)
+def endgamebutton(end_game_button, window, start_row, start_col, selected=False):
+    """Draw a padded end-day button and highlight its face when selected."""
+    height, width = window.getmaxyx()
+    inner_width = 23
+    button_height = 7 if height >= start_row + 8 else 3
+    border = "+" + "-" * inner_width + "+"
+    draw_text(window, start_row, start_col, border)
+    for offset in range(1, button_height - 1):
+        label = end_game_button[0] if offset == button_height // 2 else ""
+        face = label.center(inner_width)
+        draw_text(window, start_row + offset, start_col, f"|{face}|")
+        if selected:
+            draw_text(
+                window, start_row + offset, start_col + 1,
+                face, curses.A_REVERSE
+            )
+    draw_text(window, start_row + button_height - 1, start_col, border)
 
 
 def draw_dashboard(
@@ -168,15 +184,22 @@ def draw_dashboard(
     draw_headings(headings, window, row=3)
     news_banner.draw(window)
 
-    settings(settings_list, window, start_row=21, start_col=2)
 
     endgamebutton(
         end_game_button,
         window,
-        start_row=22,
-        start_col=25
+        start_row=20,
+        start_col=5,
+        selected=selected_stock == len(stock_list)
     )
-    stocks(meme_logo_list, window, start_row=21, start_col=85)
+    height, width = window.getmaxyx()
+    logo_lines = LOGO_ART.splitlines()
+    logo_width = max(map(len, logo_lines))
+    logo_column = 32
+    if height >= 21 + len(logo_lines) and width >= logo_column + logo_width + 3:
+        draw_logo(window, row=20, column=logo_column)
+    elif height >= 23 and width >= 47:
+        draw_text(window, 21, logo_column, "STONK MARKET")
 
     if selected_stock < len(stock_list):
         row = 5 + selected_stock
@@ -188,24 +211,6 @@ def draw_dashboard(
         if 0 <= row < height - 1 and 0 <= column < width - 1:
             try:
                 window.addstr(row, column, label, curses.A_REVERSE)
-            except curses.error:
-                pass
-    else:
-        row = 22
-        column = 25
-        label = end_game_button[0]
-
-        height, width = window.getmaxyx()
-
-        if 0 <= row < height - 1 and 0 <= column < width - 1:
-            try:
-                window.addnstr(
-                    row,
-                    column,
-                    label,
-                    width - column - 1,
-                    curses.A_REVERSE
-                )
             except curses.error:
                 pass
 
