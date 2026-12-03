@@ -285,8 +285,8 @@ def run_dashboard(window, market, logic):
 
                 if timeline.advance_day(logic.player):
 
-                    # Generate random market movements
-                    changes = logic.random_market_changes()
+                    # Generate market movements and headlines
+                    changes, headlines = logic.story_market_changes()
 
                     # Apply changes to stock prices
                     logic.update_Stock(changes)
@@ -307,8 +307,9 @@ def run_dashboard(window, market, logic):
                         # Restore dashboard input behaviour
                         window.timeout(100)
 
-                    # Select new news
-                    news_banner.pick_random_story()
+                    # Scroll all three headlines in the same ticker
+                    news_banner.set_notices(["  ||  ".join(headlines)])
+                    news_banner.current_pos = 0
 
                     if logic.player.turns == 0:
                         trade_message = (
