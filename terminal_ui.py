@@ -24,14 +24,9 @@ stock_buy = [
     "+ || -"
 ]
 
-stories = [
-    "Market opens cautiously after overnight trading",
-    "Bombs R Us announces a surprise product launch",
-    "Local cat rescued from tree; shares remain unchanged",
-    "Analysts recommend watching the medical sector",
-]
 
-news_banner = NewsBanner(stories, row=13, left=2, right=2)
+
+news_banner = NewsBanner(row=13, left=2, right=2)
 
 
 
