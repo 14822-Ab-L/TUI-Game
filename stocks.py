@@ -197,7 +197,7 @@ class StockLogic:
             elif stock.id == negative_stock.id:
                 changes[name] = negative_story["effect_percent"]
             else:
-                changes[name] = random.randint(-10, 10)
+                changes[name] = random.randint(-30, 30)
 
         return changes, [
             positive_story["content"],

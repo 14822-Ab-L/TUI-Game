@@ -21,6 +21,7 @@ def main(window: curses.window):
     market = Market()
 
     logic = StockLogic(market, player)
+    logic.net_worth()
     dayscreens.day_screen(window, 1, "The Beginning")
     terminal_ui.run_dashboard(window, market, logic)
       # Display the day screen for Day 1

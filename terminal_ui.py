@@ -236,6 +236,9 @@ def run_dashboard(window, market, logic):
 
     window.timeout(100)
 
+    pending_changes, headlines = logic.story_market_changes()
+    news_banner.set_notices(["  ||  ".join(headlines)])
+
     while True:
         news_banner.update()
         draw_dashboard(
@@ -285,17 +288,14 @@ def run_dashboard(window, market, logic):
 
                 if timeline.advance_day(logic.player):
 
-                    # Generate market movements and headlines
-                    changes, headlines = logic.story_market_changes()
-
-                    # Apply changes to stock prices
-                    logic.update_Stock(changes)
+                    # Apply the effects of the headlines shown during this turn.
+                    logic.update_Stock(pending_changes)
 
                     # Recalculate player net worth
                     logic.net_worth()
                     if logic.player.turns > 0:
                         won = heads_tails.headsntails(window)
-                        reward = 2000 if won else 1000
+                        reward = 300 if won else 100
                         logic.player.balance += reward
                         logic.net_worth()
                         dayscreens.day_screen(
@@ -307,15 +307,17 @@ def run_dashboard(window, market, logic):
                         # Restore dashboard input behaviour
                         window.timeout(100)
 
+                    if logic.player.turns > 0:
+                        # Prepare headlines and their effects for the next turn.
+                        pending_changes, headlines = logic.story_market_changes()
+
                     # Scroll all three headlines in the same ticker
                     news_banner.set_notices(["  ||  ".join(headlines)])
                     news_banner.current_pos = 0
 
                     if logic.player.turns == 0:
-                        trade_message = (
-                            f"Game finished on {logic.player.date}. "
-                            "0 turns remaining."
-                        )
+                        dayscreens.end_screen(window, logic.player)
+                        return
 
                     else:
                         trade_message = (

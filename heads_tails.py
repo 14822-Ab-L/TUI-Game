@@ -63,7 +63,7 @@ def headsntails(window):
     won = choice == result
     draw_coin(result, f"Result: {result}")
     window.addstr(12, 10, "You win!" if won else "You lose!")
-    window.addstr(13, 10, "+2000$" if won else "+1000$")
+    window.addstr(13, 10, "+300$" if won else "+100$")
     window.addstr(14, 10, "Press any key to continue...")
     window.refresh()
     curses.flushinp()  # Discard keys pressed during the animation.
