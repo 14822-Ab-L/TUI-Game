@@ -1,6 +1,7 @@
 import curses
 import dayscreens
 import heads_tails
+import slot_machine
 from news import NewsBanner
 
 from timeline import Timeline
@@ -216,6 +217,30 @@ def draw_dashboard(
 
     window.refresh()
 
+def choose_minigame(window):
+    """Draw the mini-game menu and allow the player to choose a mini-game."""
+
+    window.clear()
+    window.border()
+
+    window.addstr(2, 5, "DAY COMPLETE!")
+    window.addstr(4, 5, "Choose a mini-game:")
+    window.addstr(7, 5, "[H] Heads or Tails")
+    window.addstr(9, 5, "[S] Slot Machine")
+
+    window.refresh()
+    window.timeout(-1)
+
+    while True:
+        key = window.getch()
+
+        if key in (ord("h"), ord("H")):
+            window.timeout(100)
+            return "heads"
+
+        elif key in (ord("s"), ord("S")):
+            window.timeout(100)
+            return "slots"
 
 def run_dashboard(window, market, logic):
     """Handle keyboard input and run the trading dashboard."""
@@ -286,6 +311,35 @@ def run_dashboard(window, market, logic):
 
             if selected_stock == end_day_index:
 
+                if timeline.turns_left() <= 0:
+                    trade_message = "No turns remaining."
+
+                else:
+
+                    # Let the player choose one of the mini-games.
+                    while True:
+                        selected_minigame = choose_minigame(window)
+
+                        if selected_minigame == "heads":
+                            reward = heads_tails.headsntails(window)
+                            logic.player.balance += reward
+                            break
+                        
+                        elif selected_minigame == "slots":
+                            total_winnings = slot_machine.slotmachine(window, logic.player)
+
+                            # Return# Return to the mini-game menu if the player cannot afford the entry fee.
+
+                            if total_winnings is None:
+                                continue
+
+                            logic.player.balance += total_winnings
+                            break
+
+                # Recalculate player net worth
+                logic.net_worth()
+
+                # Advance the day after completing a mini-game
                 if timeline.advance_day(logic.player):
 
                     # Apply the effects of the headlines shown during this turn.
@@ -293,19 +347,6 @@ def run_dashboard(window, market, logic):
 
                     # Recalculate player net worth
                     logic.net_worth()
-                    if logic.player.turns > 0:
-                        won = heads_tails.headsntails(window)
-                        reward = 300 if won else 100
-                        logic.player.balance += reward
-                        logic.net_worth()
-                        dayscreens.day_screen(
-                            window,
-                            timeline.current_turn + 1,
-                            "The Market Continues"
-                        )
-
-                        # Restore dashboard input behaviour
-                        window.timeout(100)
 
                     if logic.player.turns > 0:
                         # Prepare headlines and their effects for the next turn.
@@ -320,10 +361,20 @@ def run_dashboard(window, market, logic):
                         return
 
                     else:
+                        dayscreens.day_screen(
+                            window,
+                            timeline.current_turn + 1,
+                            "The Market Continues"
+                        )
+
+                        # Restore dashboard input behaviour
+                        window.timeout(100)
+
                         trade_message = (
                             f"Advanced to {logic.player.date}. "
                             f"{logic.player.turns} turns remaining."
                         )
+
                 else:
                     trade_message = "No turns remaining."
 

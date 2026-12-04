@@ -61,6 +61,7 @@ def headsntails(window):
     # The animation does not determine the outcome: each side has a 50% chance.
     result = random.choice(["Heads", "Tails"])
     won = choice == result
+    reward = 300 if won else 100 # Calculate the reward
     draw_coin(result, f"Result: {result}")
     window.addstr(12, 10, "You win!" if won else "You lose!")
     window.addstr(13, 10, "+300$" if won else "+100$")
@@ -70,4 +71,4 @@ def headsntails(window):
     window.getch()
     window.timeout(100)  # Restore dashboard timeout
 
-    return won
+    return reward
