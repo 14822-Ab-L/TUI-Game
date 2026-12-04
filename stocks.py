@@ -172,35 +172,39 @@ class StockLogic:
         return changes
 
     def story_market_changes(self):
-        """Return percentage changes and the three headlines for one round."""
+        """Return rolled market changes and three headlines for one round."""
         story_path = Path(__file__).with_name("stories.json")
         with story_path.open(encoding="utf-8") as story_file:
             data = json.load(story_file)
 
-        positive_stock, negative_stock = random.sample(
-            list(self.market.stock_list.values()), 2
-        )
-        positive_story = random.choice([
-            story for story in data["stories"]
-            if story["stock_id"] == positive_stock.id and story["effect_percent"] > 0
-        ])
-        negative_story = random.choice([
-            story for story in data["stories"]
-            if story["stock_id"] == negative_stock.id and story["effect_percent"] < 0
-        ])
+        market_stories = data["stories"] + data.get("complex_stories", [])
+        selected_stories = random.sample(market_stories, 2)
         neutral_story = random.choice(data["random_stories"])
 
         changes = {}
-        for name, stock in self.market.stock_list.items():
-            if stock.id == positive_stock.id:
-                changes[name] = positive_story["effect_percent"]
-            elif stock.id == negative_stock.id:
-                changes[name] = negative_story["effect_percent"]
+        for story in selected_stories:
+            if "effects" in story:
+                for stock_name, bounds in story["effects"].items():
+                    if stock_name in self.market.stock_list:
+                        changes[stock_name] = (
+                            changes.get(stock_name, 0)
+                            + random.randint(bounds["min"], bounds["max"])
+                        )
             else:
-                changes[name] = random.randint(-30, 30)
+                stock = next(
+                    stock for stock in self.market.stock_list.values()
+                    if stock.id == story["stock_id"]
+                )
+                changes[stock.stock_name] = (
+                    changes.get(stock.stock_name, 0)
+                    + story["effect_percent"]
+                )
+
+        for name in self.market.stock_list:
+            changes.setdefault(name, random.randint(-30, 30))
 
         return changes, [
-            positive_story["content"],
-            negative_story["content"],
+            selected_stories[0]["content"],
+            selected_stories[1]["content"],
             neutral_story["content"],
         ]

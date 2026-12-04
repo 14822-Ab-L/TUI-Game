@@ -501,6 +501,115 @@
             "effect_percent": -36
         }
     ],
+    "complex_stories": [
+        {
+            "content": "Market opens cautiously after Crypto pump and dump gone wrong!",
+            "effects": {
+                "Crypto Bros": {"min": -35, "max": 10},
+                "AI Overlords": {"min": -10, "max": 15}
+            }
+        },
+        {
+            "content": "Analysts recommend watching the medical sector",
+            "effects": {
+                "Medicine INC": {"min": -10, "max": 25},
+                "AI Overlords": {"min": -5, "max": 10}
+            }
+        },
+        {
+            "content": "Fast cars too fast for brakes",
+            "effects": {
+                "Fast Cars 4 U": {"min": -30, "max": 5},
+                "Medicine INC": {"min": 0, "max": 15}
+            }
+        },
+        {
+            "content": "Aliens invade! They want all the bitcoin?",
+            "effects": {
+                "Crypto Bros": {"min": -30, "max": 35},
+                "AI Overlords": {"min": -15, "max": 25}
+            }
+        },
+        {
+            "content": "New freak viral outbreak... infected breaking into chemists around the world and harrassing staff for a cure",
+            "effects": {
+                "Medicine INC": {"min": -40, "max": 50},
+                "Fast Cars 4 U": {"min": -15, "max": 5},
+                "Bombs R US": {"min": -5, "max": 15}
+            }
+        },
+        {
+            "content": "New self driving AI car seen doing donuts in the maccas car park",
+            "effects": {
+                "AI Overlords": {"min": -20, "max": 40},
+                "Fast Cars 4 U": {"min": -20, "max": 20}
+            }
+        },
+        {
+            "content": "Moses parts the Suez Canal. World trades on hold",
+            "effects": {
+                "Fast Cars 4 U": {"min": -25, "max": 10},
+                "Bombs R US": {"min": -20, "max": 15},
+                "Crypto Bros": {"min": -10, "max": 25}
+            }
+        },
+        {
+            "content": "Goblins emerge from deep underground! What do they want?",
+            "effects": {
+                "Bombs R US": {"min": -20, "max": 30},
+                "Crypto Bros": {"min": -25, "max": 25}
+            }
+        },
+        {
+            "content": "It's holiday season and every kid is hoping for the hot new toy from Bombs R Us!",
+            "effects": {
+                "Bombs R US": {"min": 10, "max": 45},
+                "Fast Cars 4 U": {"min": -5, "max": 15}
+            }
+        },
+        {
+            "content": "President of America is first person to eat a bitcoin, states ~its just chocolate?~",
+            "effects": {
+                "Crypto Bros": {"min": -35, "max": 30},
+                "Medicine INC": {"min": -5, "max": 10}
+            }
+        },
+        {
+            "content": "Misshap at the Bombs R Us factory... The factory is now just a crater",
+            "effects": {
+                "Bombs R US": {"min": -50, "max": -10},
+                "Medicine INC": {"min": -5, "max": 20}
+            }
+        },
+        {
+            "content": "All pigeons replaced with cyborg AI surveilance pigeons",
+            "effects": {
+                "AI Overlords": {"min": -10, "max": 40},
+                "Crypto Bros": {"min": -15, "max": 20}
+            }
+        },
+        {
+            "content": "Revolutionary new medicine cures how ugly you are!",
+            "effects": {
+                "Medicine INC": {"min": 15, "max": 50},
+                "AI Overlords": {"min": -10, "max": 15}
+            }
+        },
+        {
+            "content": "Dolphins learn to live on land and immediately begin stealing sports cars and mining DolphinCoin!",
+            "effects": {
+                "Fast Cars 4 U": {"min": -35, "max": 5},
+                "Crypto Bros": {"min": 10, "max": 40}
+            }
+        },
+        {
+            "content": "Santa ditches stinky old sleigh for a new Lamborghini!",
+            "effects": {
+                "Fast Cars 4 U": {"min": 10, "max": 45},
+                "Bombs R US": {"min": -5, "max": 15}
+            }
+        }
+    ],
     "random_stories": [
         {
             "content": "Local cat rescued from tree"
