@@ -110,4 +110,4 @@ A linter is a development tool and is not needed to play the game.
 
 ## Authors
 
-Created by **Tyren Howarth, Albert Liang, and Cale**.
+Created by **Tyren Howarth, Albert Liang, and Cale Dawson**.
