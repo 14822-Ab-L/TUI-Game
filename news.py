@@ -4,7 +4,6 @@ import random
 
 DEFAULT_NOTICES = [
     "No news today oopsy",
-
 ]
 
 
@@ -24,16 +23,6 @@ class NewsBanner:
         self.scroll_speed = scroll_speed
         self.current_story = random.choice(self.notices) if self.notices else ""
 
-    def set_notices(self, notices):
-        """Replace the available stories and choose a new story"""
-        self.notices = list(notices)
-        self.pick_random_story()
-
-    def add_notice(self, notice):
-        """Add a story and choose a new story"""
-        self.notices.append(str(notice))
-        self.pick_random_story()
-
     def pick_random_story(self):
         """Choose one notice at random, avoiding an immediate repeat"""
         if not self.notices:
@@ -51,12 +40,6 @@ class NewsBanner:
         if not self.current_story:
             return ""
         return f"{self.current_story}   ***   "
-
-    @staticmethod
-    def ticker_loop_text(notices):
-        """Return text with a separator for seamless looping"""
-        result = "  ||  ".join(f"{index + 1}. {notice}" for index, notice in enumerate(notices))
-        return result + "   ***   "
 
     def update(self):
         """Advance the scroll position with seamless wrapping"""
@@ -116,12 +99,3 @@ class NewsBanner:
                 window, self.row + 2, self.left,
                 "", content_width
             )
-
-
-def newsstories(stories, window, start_row, start_col):
-    """Backward-compatible helper for drawing individual news lines"""
-    for index, story in enumerate(stories):
-        NewsBanner._safe_addnstr(
-            window, start_row + index, start_col, story,
-            window.getmaxyx()[1] - start_col - 1
-        )
