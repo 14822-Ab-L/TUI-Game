@@ -1,7 +1,14 @@
-__pycache__/playerstats.cpython-38.pyc
-__pycache__/stocks.cpython-38.pyc
-__pycache__/terminal_ui.cpython-38.pyc
-__pycache__/terminal_ui.cpython-38.pyc
-__pycache__/terminal_ui.cpython-38.pyc
-__pycache__/news.cpython-38.pyc
-__pycache__/terminal_ui.cpython-38.pyc
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Local virtual environments
+.venv/
+venv/
+env/
+
+# Test and tool caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
