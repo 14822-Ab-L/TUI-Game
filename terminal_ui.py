@@ -1,5 +1,9 @@
 import curses
+import dayscreens
+import heads_tails
+import slot_machine
 from news import NewsBanner
+
 from timeline import Timeline
 
 
@@ -21,46 +25,31 @@ stock_buy = [
 ]
 
 stories = [
-    "Market opens cautiously after Crypto pump and dump gone wrong!",
+    "Market opens cautiously after overnight trading",
     "Bombs R Us announces a surprise product launch",
     "Local cat rescued from tree; shares remain unchanged",
     "Analysts recommend watching the medical sector",
-    "Fast cars too fast for brakes",
-    "Aliens invade! They want all the bitcoin?",
-    "New freak viral outbreak... infected breaking into chemists around the world and harrassing staff for a cure",
-    "New self driving AI car seen doing donuts in the maccas car park",
-    "Moses parts the Suez Canal. World trades on hold",
-    "Goblins emerge from deep underground! What do they want?",
-    "It's holiday season and every kid is hoping for the hot new toy from Bombs R Us!",
-    "President of America is first person to eat a bitcoin, states ~its just chocolate?~",
-    "Misshap at the Bombs R Us factory... The factory is now just a crater",
-    "All pigeons replaced with cyborg AI surveilance pigeons",
-    "Revolutionary new medicine cures how ugly you are!",
-    "Dolphins learn to live on land and immediately begin stealing sports cars and mining DolphinCoin!",
-    "Santa ditches stinky old sleigh for a new Lamborghini!",
-
 ]
 
-news_banner = NewsBanner(stories, row=13, left=2, right=2, scroll_speed=-1)
+news_banner = NewsBanner(stories, row=13, left=2, right=2)
 
-settings_list = [
-    "Settings",
-    "Save Game",
-    "Load Game",
-    "Exit Game"
-]
+
 
 end_game_button = [
-    "END DAY HERE BUTTON"
+    "END DAY"
 ]
 
-meme_logo_list = [
-    "ASCII LOGO HERE"
-]
+LOGO_ART = r'''
+   _______________  _   ____ __    __  ______    ____  __ __ ____________
+  / ___/_  __/ __ \/ | / / //_/   /  |/  /   |  / __ \/ //_// ____/_  __/
+  \__ \ / / / / / /  |/ / ,<     / /|_/ / /| | / /_/ / ,<  / __/   / /
+ ___/ // / / /_/ / /|  / /| |   / /  / / ___ |/ _, _/ /| |/ /___  / /
+/____//_/  \____/_/ |_/_/ |_|  /_/  /_/_/  |_/_/ |_/_/ |_/_____/ /_/
+'''.strip('\n')
 
 
-def draw_text(window, row, column, text):
-    """Safely draw text within the terminal window"""
+def draw_text(window, row, column, text, attributes=0):
+    """Safely draw text within the terminal window."""
     height, width = window.getmaxyx()
 
     if 0 <= row < height and 0 <= column < width - 1:
@@ -70,75 +59,92 @@ def draw_text(window, row, column, text):
             row,
             column,
             str(text),
-            available_width
+            available_width,
+            attributes
         )
 
 
+
+def draw_logo(window, row, column):
+    """Draw the original logo, including its built-in outline and depth."""
+    for offset, line in enumerate(LOGO_ART.splitlines()):
+        draw_text(window, row + offset, column, line)
+
+
 def stocks(stock_list, window, start_row, start_col):
-    """Display a list of strings in the window"""
+    """Display a list of strings in the window."""
     for index, string in enumerate(stock_list):
         draw_text(window, start_row + index, start_col, string)
 
 
 def stats(stats_list, window, start_row, start_col):
-    """Display the player statistics"""
+    """Display the player statistics."""
     stats_line = " | ".join(stats_list)
 
     draw_text(window, start_row, start_col, stats_line)
 
 
 def draw_headings(headings, window, row):
-    """Display the column headings"""
+    """Display the column headings."""
     for label, column in headings:
         draw_text(window, row, column, label)
 
 
 def stockbuy(stock_buy, window, start_row, start_col):
-    """Display the buy and sell placeholders"""
+    """Display the buy and sell placeholders."""
     for index, string in enumerate(stock_buy):
         draw_text(window, start_row + index, start_col, string)
 
 
 def stocknames(stock_list, window, start_row, start_col):
-    """Display stock names from Stock objects"""
+    """Display stock names from Stock objects."""
     for index, stock in enumerate(stock_list):
         draw_text(window, start_row + index, start_col, stock.stock_name)
 
 
 def stockown(stock_list, window, start_row, start_col):
-    """Display the number of shares owned"""
+    """Display the number of shares owned."""
     for index, stock in enumerate(stock_list):
         draw_text(window, start_row + index, start_col, f": {stock.stock_owned}")
 
 
 def stockavg(stock_list, window, start_row, start_col):
-    """Display the average purchase price"""
+    """Display the average purchase price."""
     for index, stock in enumerate(stock_list):
         draw_text(window, start_row + index, start_col, f": ${stock.avg_stock_price:.2f}")
 
 
 def stockcurrent(stock_list, window, start_row, start_col):
-    """Display the current stock price"""
+    """Display the current stock price."""
     for index, stock in enumerate(stock_list):
         draw_text(window, start_row + index, start_col, f": ${stock.current_price:.2f}")
 
 
 def stocklast(stock_list, window, start_row, start_col):
-    """Display the price change from the previous turn"""
+    """Display the price change from the previous turn."""
     for index, stock in enumerate(stock_list):
         draw_text(window, start_row + index, start_col, f": {stock.rate_change:+.2f}%")
 
 
-def settings(settings_list, window, start_row, start_col):
-    """Display the settings menu"""
-    for index, string in enumerate(settings_list):
-        draw_text(window, start_row + index, start_col, string)
 
 
-def endgamebutton(end_game_button, window, start_row, start_col):
-    """Display the end-day button placeholder"""
-    for index, string in enumerate(end_game_button):
-        draw_text(window, start_row + index, start_col, string)
+def endgamebutton(end_game_button, window, start_row, start_col, selected=False):
+    """Draw a padded end-day button and highlight its face when selected."""
+    height, width = window.getmaxyx()
+    inner_width = 23
+    button_height = 7 if height >= start_row + 8 else 3
+    border = "+" + "-" * inner_width + "+"
+    draw_text(window, start_row, start_col, border)
+    for offset in range(1, button_height - 1):
+        label = end_game_button[0] if offset == button_height // 2 else ""
+        face = label.center(inner_width)
+        draw_text(window, start_row + offset, start_col, f"|{face}|")
+        if selected:
+            draw_text(
+                window, start_row + offset, start_col + 1,
+                face, curses.A_REVERSE
+            )
+    draw_text(window, start_row + button_height - 1, start_col, border)
 
 
 def draw_dashboard(
@@ -149,22 +155,14 @@ def draw_dashboard(
     selected_action="buy",
     trade_indicators=None
 ):
-    """Draw the dashboard and highlight the selected control"""
+    """Draw the dashboard and highlight the selected control."""
 
     window.erase()
     window.box()
 
     stock_list = list(market.stock_list.values())
 
-    current_stats = [
-        f"Name: {logic.player.name}",
-        f"Current balance: ${logic.player.balance:,.2f}",
-        f"Net Worth: ${logic.net_worth():,.2f}",
-        f"Debt: ${logic.player.debt:,.2f}",
-        f"Turns left: {logic.player.turns}"
-    ]
-
-    stats(current_stats, window, start_row=1, start_col=1)
+    logic.player.display_stats(window)
 
     stocknames(stock_list, window, start_row=5, start_col=2)
     stockbuy(stock_buy, window, start_row=5, start_col=20)
@@ -187,15 +185,22 @@ def draw_dashboard(
     draw_headings(headings, window, row=3)
     news_banner.draw(window)
 
-    settings(settings_list, window, start_row=21, start_col=2)
 
     endgamebutton(
         end_game_button,
         window,
-        start_row=22,
-        start_col=25
+        start_row=20,
+        start_col=5,
+        selected=selected_stock == len(stock_list)
     )
-    stocks(meme_logo_list, window, start_row=21, start_col=85)
+    height, width = window.getmaxyx()
+    logo_lines = LOGO_ART.splitlines()
+    logo_width = max(map(len, logo_lines))
+    logo_column = 32
+    if height >= 21 + len(logo_lines) and width >= logo_column + logo_width + 3:
+        draw_logo(window, row=20, column=logo_column)
+    elif height >= 23 and width >= 47:
+        draw_text(window, 21, logo_column, "STONK MARKET")
 
     if selected_stock < len(stock_list):
         row = 5 + selected_stock
@@ -210,31 +215,35 @@ def draw_dashboard(
             except curses.error:
                 pass
 
-    # Highlight the End Day button when selected.
-    else:
-        row = 22
-        column = 25
-        label = end_game_button[0]
-
-        height, width = window.getmaxyx()
-
-        if 0 <= row < height - 1 and 0 <= column < width - 1:
-            try:
-                window.addnstr(
-                    row,
-                    column,
-                    label,
-                    width - column - 1,
-                    curses.A_REVERSE
-                )
-            except curses.error:
-                pass
-
     window.refresh()
 
+def choose_minigame(window):
+    """Draw the mini-game menu and allow the player to choose a mini-game."""
+
+    window.clear()
+    window.border()
+
+    window.addstr(2, 5, "DAY COMPLETE!")
+    window.addstr(4, 5, "Choose a mini-game:")
+    window.addstr(7, 5, "[H] Heads or Tails")
+    window.addstr(9, 5, "[S] Slot Machine")
+
+    window.refresh()
+    window.timeout(-1)
+
+    while True:
+        key = window.getch()
+
+        if key in (ord("h"), ord("H")):
+            window.timeout(100)
+            return "heads"
+
+        elif key in (ord("s"), ord("S")):
+            window.timeout(100)
+            return "slots"
 
 def run_dashboard(window, market, logic):
-    """Handle keyboard input and run the trading dashboard"""
+    """Handle keyboard input and run the trading dashboard."""
 
     selected_stock = 0
     selected_action = "buy"
@@ -251,6 +260,9 @@ def run_dashboard(window, market, logic):
     trade_message = ""
 
     window.timeout(100)
+
+    pending_changes, headlines = logic.story_market_changes()
+    news_banner.set_notices(["  ||  ".join(headlines)])
 
     while True:
         news_banner.update()
@@ -299,22 +311,70 @@ def run_dashboard(window, market, logic):
 
             if selected_stock == end_day_index:
 
+                if timeline.turns_left() <= 0:
+                    trade_message = "No turns remaining."
+
+                else:
+
+                    # Let the player choose one of the mini-games.
+                    while True:
+                        selected_minigame = choose_minigame(window)
+
+                        if selected_minigame == "heads":
+                            reward = heads_tails.headsntails(window)
+                            logic.player.balance += reward
+                            break
+                        
+                        elif selected_minigame == "slots":
+                            total_winnings = slot_machine.slotmachine(window, logic.player)
+
+                            # Return# Return to the mini-game menu if the player cannot afford the entry fee.
+
+                            if total_winnings is None:
+                                continue
+
+                            logic.player.balance += total_winnings
+                            break
+
+                # Recalculate player net worth
+                logic.net_worth()
+
+                # Advance the day after completing a mini-game
                 if timeline.advance_day(logic.player):
+
+                    # Apply the effects of the headlines shown during this turn.
+                    logic.update_Stock(pending_changes)
+
+                    # Recalculate player net worth
                     logic.net_worth()
 
-                    news_banner.pick_random_story()
+                    if logic.player.turns > 0:
+                        # Prepare headlines and their effects for the next turn.
+                        pending_changes, headlines = logic.story_market_changes()
+
+                    # Scroll all three headlines in the same ticker
+                    news_banner.set_notices(["  ||  ".join(headlines)])
+                    news_banner.current_pos = 0
 
                     if logic.player.turns == 0:
-                        trade_message = (
-                            f"Game finished on {logic.player.date}. "
-                            "0 turns remaining."
-                        )
+                        dayscreens.end_screen(window, logic.player)
+                        return
 
                     else:
+                        dayscreens.day_screen(
+                            window,
+                            timeline.current_turn + 1,
+                            "The Market Continues"
+                        )
+
+                        # Restore dashboard input behaviour
+                        window.timeout(100)
+
                         trade_message = (
                             f"Advanced to {logic.player.date}. "
                             f"{logic.player.turns} turns remaining."
                         )
+
                 else:
                     trade_message = "No turns remaining."
 

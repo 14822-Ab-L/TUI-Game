@@ -16,10 +16,11 @@ class Player:
     def get_debt(self): # Returns the player's current debt
         return self.debt
 
-    def display_stats(self, window): #take the returned name input from main and prints the stats to the screen.
-        window.addstr(1, 1, f"Name: {self.name}")
-        window.addstr(1, 20, f"Date: {self.date}")#everything else from here is a WIP
-        window.addstr(1, 40, f"Balance: ${self.balance}")
-        window.addstr(1, 60, f"Net Worth: ${self.networth}")
-        window.addstr(1, 80, f"Debt {self.debt}")
-        window.addstr(1, 100, f" Turns Left: {self.turns}")
+    def display_stats(self, window):
+        stats = (
+            f"Name: {self.name} | Day: {self.date} | "
+            f"Balance: ${self.get_balance():,.2f} | "
+            f"Net Worth: ${self.get_net_worth():,.2f} | "
+            f"Debt: ${self.get_debt():,.2f} | Turns Left: {self.turns}")
+
+        window.addnstr(1, 1, stats, window.getmaxyx()[1] - 2)

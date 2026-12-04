@@ -1,0 +1,596 @@
+{
+    "stories": [
+        {
+            "stock_id": 1,
+            "content": "Bombs R US announces a surprise product launch",
+            "effect_percent": 30
+        },
+        {
+            "stock_id": 1,
+            "content": "Bombs R US wins a record defence supply contract",
+            "effect_percent": 50
+        },
+        {
+            "stock_id": 1,
+            "content": "Bombs R US lands a ten-year mine-clearing equipment deal",
+            "effect_percent": 35
+        },
+        {
+            "stock_id": 1,
+            "content": "Bombs R US doubles factory output as overseas orders surge",
+            "effect_percent": 40
+        },
+        {
+            "stock_id": 1,
+            "content": "Bombs R US unveils a cheaper manufacturing process that boosts profits",
+            "effect_percent": 45
+        },
+        {
+            "stock_id": 1,
+            "content": "Bombs R US secures exclusive rights to a breakthrough blast shield",
+            "effect_percent": 38
+        },
+        {
+            "stock_id": 1,
+            "content": "Bombs R US reports record profits after a wave of contract renewals",
+            "effect_percent": 42
+        },
+        {
+            "stock_id": 1,
+            "content": "Bombs R US receives export approval for its bestselling equipment",
+            "effect_percent": 32
+        },
+        {
+            "stock_id": 1,
+            "content": "Bombs R US signs a nationwide deal to replace ageing safety systems",
+            "effect_percent": 48
+        },
+        {
+            "stock_id": 1,
+            "content": "Bombs R US clears its order backlog months ahead of schedule",
+            "effect_percent": 36
+        },
+        {
+            "stock_id": 1,
+            "content": "Bombs R US loses a major customer",
+            "effect_percent": -30
+        },
+        {
+            "stock_id": 1,
+            "content": "Bombs R US recalls its bestselling product after safety failures",
+            "effect_percent": -45
+        },
+        {
+            "stock_id": 1,
+            "content": "Bombs R US halts production after a major factory fire",
+            "effect_percent": -40
+        },
+        {
+            "stock_id": 1,
+            "content": "Bombs R US loses its export licence following an inspection",
+            "effect_percent": -50
+        },
+        {
+            "stock_id": 1,
+            "content": "Bombs R US faces huge compensation claims over faulty equipment",
+            "effect_percent": -38
+        },
+        {
+            "stock_id": 1,
+            "content": "Bombs R US discovers its largest supply contract will not be renewed",
+            "effect_percent": -35
+        },
+        {
+            "stock_id": 1,
+            "content": "Bombs R US warns a critical component shortage will slash deliveries",
+            "effect_percent": -42
+        },
+        {
+            "stock_id": 1,
+            "content": "Bombs R US admits its new factory will cost twice the original budget",
+            "effect_percent": -32
+        },
+        {
+            "stock_id": 1,
+            "content": "Bombs R US loses a patent dispute and must stop selling a key product",
+            "effect_percent": -48
+        },
+        {
+            "stock_id": 1,
+            "content": "Bombs R US reports a collapse in orders after customers cut spending",
+            "effect_percent": -36
+        },
+        {
+            "stock_id": 2,
+            "content": "Medicine INC raises money from investors to fund a major expansion",
+            "effect_percent": 30
+        },
+        {
+            "stock_id": 2,
+            "content": "Medicine INC wins approval for a breakthrough treatment",
+            "effect_percent": 50
+        },
+        {
+            "stock_id": 2,
+            "content": "Medicine INC secures a nationwide hospital supply contract",
+            "effect_percent": 35
+        },
+        {
+            "stock_id": 2,
+            "content": "Medicine INC reports successful final trials for its flagship drug",
+            "effect_percent": 40
+        },
+        {
+            "stock_id": 2,
+            "content": "Medicine INC opens a factory that doubles production capacity",
+            "effect_percent": 45
+        },
+        {
+            "stock_id": 2,
+            "content": "Medicine INC signs a lucrative licensing deal for its vaccine technology",
+            "effect_percent": 38
+        },
+        {
+            "stock_id": 2,
+            "content": "Medicine INC receives a record order for its diagnostic kits",
+            "effect_percent": 42
+        },
+        {
+            "stock_id": 2,
+            "content": "Medicine INC wins a patent that protects its bestselling treatment",
+            "effect_percent": 32
+        },
+        {
+            "stock_id": 2,
+            "content": "Medicine INC reports record profits as pharmacy orders surge",
+            "effect_percent": 48
+        },
+        {
+            "stock_id": 2,
+            "content": "Medicine INC gains approval to sell its leading drug in a major new market",
+            "effect_percent": 36
+        },
+        {
+            "stock_id": 2,
+            "content": "Medicine INC loses a hospital supply contract",
+            "effect_percent": -30
+        },
+        {
+            "stock_id": 2,
+            "content": "Medicine INC halts a flagship drug trial after serious side effects",
+            "effect_percent": -45
+        },
+        {
+            "stock_id": 2,
+            "content": "Medicine INC recalls its bestselling medicine over contamination",
+            "effect_percent": -40
+        },
+        {
+            "stock_id": 2,
+            "content": "Medicine INC loses patent protection for its most profitable treatment",
+            "effect_percent": -50
+        },
+        {
+            "stock_id": 2,
+            "content": "Medicine INC shuts its largest factory after a failed inspection",
+            "effect_percent": -38
+        },
+        {
+            "stock_id": 2,
+            "content": "Medicine INC faces major lawsuits over undisclosed drug risks",
+            "effect_percent": -35
+        },
+        {
+            "stock_id": 2,
+            "content": "Medicine INC has its new treatment rejected by health authorities",
+            "effect_percent": -42
+        },
+        {
+            "stock_id": 2,
+            "content": "Medicine INC warns a failed production batch will wipe out quarterly profits",
+            "effect_percent": -32
+        },
+        {
+            "stock_id": 2,
+            "content": "Medicine INC loses its largest distributor after repeated delivery failures",
+            "effect_percent": -48
+        },
+        {
+            "stock_id": 2,
+            "content": "Medicine INC cuts its revenue forecast as cheaper alternatives take its customers",
+            "effect_percent": -36
+        },
+        {
+            "stock_id": 3,
+            "content": "Fast Cars 4 U reports a jump in orders",
+            "effect_percent": 30
+        },
+        {
+            "stock_id": 3,
+            "content": "Fast Cars 4 U wins a record fleet order from a national rental company",
+            "effect_percent": 50
+        },
+        {
+            "stock_id": 3,
+            "content": "Fast Cars 4 U unveils a battery that halves production costs",
+            "effect_percent": 35
+        },
+        {
+            "stock_id": 3,
+            "content": "Fast Cars 4 U sells out its new model before production begins",
+            "effect_percent": 40
+        },
+        {
+            "stock_id": 3,
+            "content": "Fast Cars 4 U opens a highly automated factory ahead of schedule",
+            "effect_percent": 45
+        },
+        {
+            "stock_id": 3,
+            "content": "Fast Cars 4 U secures a long-term supply deal at sharply lower prices",
+            "effect_percent": 38
+        },
+        {
+            "stock_id": 3,
+            "content": "Fast Cars 4 U reports record profits after overseas sales surge",
+            "effect_percent": 42
+        },
+        {
+            "stock_id": 3,
+            "content": "Fast Cars 4 U wins approval to enter a major new export market",
+            "effect_percent": 32
+        },
+        {
+            "stock_id": 3,
+            "content": "Fast Cars 4 U licenses its fast-charging technology in a lucrative deal",
+            "effect_percent": 48
+        },
+        {
+            "stock_id": 3,
+            "content": "Fast Cars 4 U lands a nationwide delivery van replacement contract",
+            "effect_percent": 36
+        },
+        {
+            "stock_id": 3,
+            "content": "Fast Cars 4 U cuts its sales forecast",
+            "effect_percent": -30
+        },
+        {
+            "stock_id": 3,
+            "content": "Fast Cars 4 U recalls its entire new model range over brake failures",
+            "effect_percent": -45
+        },
+        {
+            "stock_id": 3,
+            "content": "Fast Cars 4 U closes its main assembly line after a battery fire",
+            "effect_percent": -40
+        },
+        {
+            "stock_id": 3,
+            "content": "Fast Cars 4 U loses a major fleet order after missing delivery deadlines",
+            "effect_percent": -50
+        },
+        {
+            "stock_id": 3,
+            "content": "Fast Cars 4 U reports unsold cars piling up at dealerships",
+            "effect_percent": -38
+        },
+        {
+            "stock_id": 3,
+            "content": "Fast Cars 4 U warns its battery supplier has stopped all shipments",
+            "effect_percent": -35
+        },
+        {
+            "stock_id": 3,
+            "content": "Fast Cars 4 U scraps its flagship model after repeated safety test failures",
+            "effect_percent": -42
+        },
+        {
+            "stock_id": 3,
+            "content": "Fast Cars 4 U faces huge repair costs after a steering defect is discovered",
+            "effect_percent": -32
+        },
+        {
+            "stock_id": 3,
+            "content": "Fast Cars 4 U delays its new factory by two years as costs spiral",
+            "effect_percent": -48
+        },
+        {
+            "stock_id": 3,
+            "content": "Fast Cars 4 U reports a record loss after heavy discounts fail to lift sales",
+            "effect_percent": -36
+        },
+        {
+            "stock_id": 4,
+            "content": "AI Overlords signs a major software deal",
+            "effect_percent": 30
+        },
+        {
+            "stock_id": 4,
+            "content": "AI Overlords wins a ten-year cloud automation contract",
+            "effect_percent": 50
+        },
+        {
+            "stock_id": 4,
+            "content": "AI Overlords unveils a model that cuts computing costs in half",
+            "effect_percent": 35
+        },
+        {
+            "stock_id": 4,
+            "content": "AI Overlords reports record profits as business subscriptions surge",
+            "effect_percent": 40
+        },
+        {
+            "stock_id": 4,
+            "content": "AI Overlords licenses its speech technology to a global device maker",
+            "effect_percent": 45
+        },
+        {
+            "stock_id": 4,
+            "content": "AI Overlords secures a nationwide customer service platform deal",
+            "effect_percent": 38
+        },
+        {
+            "stock_id": 4,
+            "content": "AI Overlords launches a coding assistant that breaks company sales records",
+            "effect_percent": 42
+        },
+        {
+            "stock_id": 4,
+            "content": "AI Overlords wins a patent dispute protecting its core technology",
+            "effect_percent": 32
+        },
+        {
+            "stock_id": 4,
+            "content": "AI Overlords signs a major enterprise contract for its fraud detection system",
+            "effect_percent": 48
+        },
+        {
+            "stock_id": 4,
+            "content": "AI Overlords renews its largest customer contract at twice the previous value",
+            "effect_percent": 36
+        },
+        {
+            "stock_id": 4,
+            "content": "AI Overlords delays its next software release",
+            "effect_percent": -30
+        },
+        {
+            "stock_id": 4,
+            "content": "AI Overlords loses its largest enterprise customer after repeated outages",
+            "effect_percent": -45
+        },
+        {
+            "stock_id": 4,
+            "content": "AI Overlords faces huge compensation claims after a customer data leak",
+            "effect_percent": -40
+        },
+        {
+            "stock_id": 4,
+            "content": "AI Overlords withdraws its flagship model after critical security flaws emerge",
+            "effect_percent": -50
+        },
+        {
+            "stock_id": 4,
+            "content": "AI Overlords reports a collapse in paid subscriptions",
+            "effect_percent": -38
+        },
+        {
+            "stock_id": 4,
+            "content": "AI Overlords loses access to the computing capacity needed for its main service",
+            "effect_percent": -35
+        },
+        {
+            "stock_id": 4,
+            "content": "AI Overlords must stop selling its core product after losing a patent case",
+            "effect_percent": -42
+        },
+        {
+            "stock_id": 4,
+            "content": "AI Overlords warns soaring server costs will erase annual profits",
+            "effect_percent": -32
+        },
+        {
+            "stock_id": 4,
+            "content": "AI Overlords cancels its biggest launch after failing reliability tests",
+            "effect_percent": -48
+        },
+        {
+            "stock_id": 4,
+            "content": "AI Overlords loses a major licensing deal after overstating model performance",
+            "effect_percent": -36
+        },
+        {
+            "stock_id": 5,
+            "content": "Crypto Bros reports higher trading revenue",
+            "effect_percent": 30
+        },
+        {
+            "stock_id": 5,
+            "content": "Crypto Bros secures a licence to open its exchange in a major new market",
+            "effect_percent": 50
+        },
+        {
+            "stock_id": 5,
+            "content": "Crypto Bros signs a lucrative custody deal with a large investment fund",
+            "effect_percent": 35
+        },
+        {
+            "stock_id": 5,
+            "content": "Crypto Bros reports record profits as trading volumes triple",
+            "effect_percent": 40
+        },
+        {
+            "stock_id": 5,
+            "content": "Crypto Bros wins a nationwide payment processing contract",
+            "effect_percent": 45
+        },
+        {
+            "stock_id": 5,
+            "content": "Crypto Bros launches a settlement network that sharply cuts operating costs",
+            "effect_percent": 38
+        },
+        {
+            "stock_id": 5,
+            "content": "Crypto Bros lands a major bank as a customer for its custody service",
+            "effect_percent": 42
+        },
+        {
+            "stock_id": 5,
+            "content": "Crypto Bros reports record subscription sales for its trading tools",
+            "effect_percent": 32
+        },
+        {
+            "stock_id": 5,
+            "content": "Crypto Bros signs a global retailer to its digital payment platform",
+            "effect_percent": 48
+        },
+        {
+            "stock_id": 5,
+            "content": "Crypto Bros secures a multiyear deal to provide exchange infrastructure",
+            "effect_percent": 36
+        },
+        {
+            "stock_id": 5,
+            "content": "Crypto Bros reports a drop in trading activity",
+            "effect_percent": -30
+        },
+        {
+            "stock_id": 5,
+            "content": "Crypto Bros suffers a major theft from its exchange wallets",
+            "effect_percent": -45
+        },
+        {
+            "stock_id": 5,
+            "content": "Crypto Bros loses its operating licence in its largest market",
+            "effect_percent": -40
+        },
+        {
+            "stock_id": 5,
+            "content": "Crypto Bros faces huge customer claims after a prolonged trading outage",
+            "effect_percent": -50
+        },
+        {
+            "stock_id": 5,
+            "content": "Crypto Bros loses its largest custody customer after a security audit",
+            "effect_percent": -38
+        },
+        {
+            "stock_id": 5,
+            "content": "Crypto Bros reveals a major shortfall in funds backing customer balances",
+            "effect_percent": -35
+        },
+        {
+            "stock_id": 5,
+            "content": "Crypto Bros reports a wave of withdrawals as customers abandon its exchange",
+            "effect_percent": -42
+        },
+        {
+            "stock_id": 5,
+            "content": "Crypto Bros has its payment processing contract cancelled over failed transfers",
+            "effect_percent": -32
+        },
+        {
+            "stock_id": 5,
+            "content": "Crypto Bros warns a failed software upgrade has frozen its main service",
+            "effect_percent": -48
+        },
+        {
+            "stock_id": 5,
+            "content": "Crypto Bros reports a record loss after trading fees collapse",
+            "effect_percent": -36
+        }
+    ],
+    "random_stories": [
+        {
+            "content": "Local cat rescued from tree"
+        },
+        {
+            "content": "Community library extends its weekend hours"
+        },
+        {
+            "content": "Duck leads a line of commuters across the town square"
+        },
+        {
+            "content": "Library book returned after 42 years"
+        },
+        {
+            "content": "Local baker creates a loaf shaped like City Hall"
+        },
+        {
+            "content": "Chess club hosts a tournament in the park"
+        },
+        {
+            "content": "Gardeners find a potato shaped like a heart"
+        },
+        {
+            "content": "School choir performs at the train station"
+        },
+        {
+            "content": "Pigeon wins the crowd at an outdoor talent show"
+        },
+        {
+            "content": "Museum displays a collection of antique lunchboxes"
+        },
+        {
+            "content": "Residents vote to name a street sweeper Sweep Caroline"
+        },
+        {
+            "content": "Lost wedding ring found in a bag of potting soil"
+        },
+        {
+            "content": "Community garden celebrates its first pumpkin harvest"
+        },
+        {
+            "content": "Volunteers paint a mural under the railway bridge"
+        },
+        {
+            "content": "Retiree completes a jigsaw puzzle of the night sky"
+        },
+        {
+            "content": "Local pond welcomes its first ducklings of spring"
+        },
+        {
+            "content": "Town clock chimes thirteen times at noon"
+        },
+        {
+            "content": "Children turn recycled cardboard into a model village"
+        },
+        {
+            "content": "Weather balloon photo captures a double rainbow"
+        },
+        {
+            "content": "Neighbourhood hosts a front-yard puppet show"
+        },
+        {
+            "content": "Lighthouse opens for a weekend of guided tours"
+        },
+        {
+            "content": "Park ranger spots an owl nesting in an old sign"
+        },
+        {
+            "content": "Dog returns from a walk carrying a single slipper"
+        },
+        {
+            "content": "Astronomy club invites residents to watch a meteor shower"
+        },
+        {
+            "content": "Local cousins discover they entered the same pie contest"
+        },
+        {
+            "content": "Bus driver reunites a child with a lost teddy bear"
+        },
+        {
+            "content": "Amateur sleuths solve the library's annual mystery trail"
+        },
+        {
+            "content": "Residents swap seedlings at the community centre"
+        },
+        {
+            "content": "Town band plays its first concert in the restored rotunda"
+        },
+        {
+            "content": "Beachcomber finds a message in a bottle from a nearby island"
+        }
+    ]
+}
